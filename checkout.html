@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - ShopMart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-left">
+                    <div class="logo">
+                        <a href="index.html" style="text-decoration: none; color: white;">
+                            <span class="logo-icon">★</span>
+                            <span class="logo-text">ShopMart</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="search-container">
+                    <input type="text" class="search-bar" placeholder="Search ShopMart">
+                    <button class="search-btn">🔍</button>
+                </div>
+                
+                <div class="top-bar-right">
+                    <a href="#" class="nav-link">
+                        <span class="nav-icon">❤️</span>
+                        Reorder My Items
+                    </a>
+                    <a href="#" class="nav-link">
+                        <span class="nav-icon">👤</span>
+                        Sign In Account
+                    </a>
+                    <button class="cart-btn" onclick="window.location.href='index.html'">
+                        <span class="cart-icon">🛒</span>
+                        <span class="cart-total" id="cartTotal">$0.00</span>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="checkout-container">
+            <div class="container">
+                <h1 class="checkout-title">Checkout</h1>
+                
+                <div class="checkout-grid">
+                    <!-- Checkout Form -->
+                    <div class="checkout-form-container">
+                        <form id="checkoutForm" class="checkout-form">
+                            <div class="form-section">
+                                <h2>Personal Information</h2>
+                                <div class="form-group">
+                                    <label for="fullName">Full Name</label>
+                                    <input type="text" id="fullName" name="fullName" required>
+                                    <div class="error-message" id="fullNameError"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email Address</label>
+                                    <input type="email" id="email" name="email" required>
+                                    <div class="error-message" id="emailError"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h2>Shipping Address</h2>
+                                <div class="form-group">
+                                    <label for="address">Street Address</label>
+                                    <input type="text" id="address" name="address" required>
+                                    <div class="error-message" id="addressError"></div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="city">City</label>
+                                        <input type="text" id="city" name="city" required>
+                                        <div class="error-message" id="cityError"></div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="state">State</label>
+                                        <input type="text" id="state" name="state" required>
+                                        <div class="error-message" id="stateError"></div>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="zipCode">Zip Code</label>
+                                        <input type="text" id="zipCode" name="zipCode" required>
+                                        <div class="error-message" id="zipCodeError"></div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="country">Country</label>
+                                        <input type="text" id="country" name="country" value="United States" required>
+                                        <div class="error-message" id="countryError"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h2>Payment Information</h2>
+                                <div class="form-group">
+                                    <label for="paymentMethod">Payment Method</label>
+                                    <select id="paymentMethod" name="paymentMethod" required>
+                                        <option value="">Select Payment Method</option>
+                                        <option value="creditCard">Credit Card</option>
+                                        <option value="paypal">PayPal</option>
+                                        <option value="cod">Cash on Delivery</option>
+                                    </select>
+                                    <div class="error-message" id="paymentMethodError"></div>
+                                </div>
+                                
+                                <!-- Credit Card Fields (conditionally shown) -->
+                                <div id="creditCardFields" style="display: none;">
+                                    <div class="form-group">
+                                        <label for="cardNumber">Card Number</label>
+                                        <input type="text" id="cardNumber" name="cardNumber" placeholder="XXXX XXXX XXXX XXXX">
+                                        <div class="error-message" id="cardNumberError"></div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="expiryDate">Expiry Date</label>
+                                            <input type="text" id="expiryDate" name="expiryDate" placeholder="MM/YY">
+                                            <div class="error-message" id="expiryDateError"></div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="cvv">CVV</label>
+                                            <input type="text" id="cvv" name="cvv" placeholder="XXX">
+                                            <div class="error-message" id="cvvError"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="cancel-btn" onclick="window.location.href='index.html'">Cancel</button>
+                                <button type="submit" class="submit-btn">Confirm Payment</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Order Summary -->
+                    <div class="order-summary-container">
+                        <div class="order-summary">
+                            <h2>Order Summary</h2>
+                            <div id="orderItems" class="order-items">
+                                <!-- Order items will be dynamically generated -->
+                            </div>
+                            <div class="order-totals">
+                                <div class="order-subtotal">
+                                    <span>Subtotal</span>
+                                    <span id="orderSubtotal">$0.00</span>
+                                </div>
+                                <div class="order-shipping">
+                                    <span>Shipping</span>
+                                    <span id="orderShipping">$5.99</span>
+                                </div>
+                                <div class="order-tax">
+                                    <span>Tax</span>
+                                    <span id="orderTax">$0.00</span>
+                                </div>
+                                <div class="order-total">
+                                    <span>Total</span>
+                                    <span id="orderTotal">$0.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Payment Success Modal -->
+        <div id="successModal" class="success-modal">
+            <div class="success-content">
+                <div class="success-header">
+                    <h2>Payment Successful!</h2>
+                    <button class="close-success" onclick="closeSuccessModal()">✕</button>
+                </div>
+                <div class="success-body">
+                    <div class="success-icon">✓</div>
+                    <p>Your order has been placed successfully.</p>
+                    <div class="order-details" id="successOrderDetails">
+                        <!-- Order details will be dynamically generated -->
+                    </div>
+                    <div class="shipping-details" id="successShippingDetails">
+                        <!-- Shipping details will be dynamically generated -->
+                    </div>
+                    <button class="continue-shopping" onclick="window.location.href='index.html'">Continue Shopping</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Processing Payment...</p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p>Email: support@shopmart.com</p>
+                    <p>Phone: +1 234 567 8901</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#">Shop</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <p>
+                        <a href="#">Instagram</a> |
+                        <a href="#">Twitter</a> |
+                        <a href="#">Facebook</a>
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ShopMart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="checkout.js"></script>
+</body>
+</html>

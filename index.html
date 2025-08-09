@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopMart - Modern E-commerce Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-left">
+                    <div class="logo">
+                        <span class="logo-icon">★</span>
+                        <span class="logo-text">ShopMart</span>
+                    </div>
+                    <button class="pickup-delivery-btn">
+                        <span class="btn-icon">🛍️</span>
+                        Pickup or delivery?
+                    </button>
+                </div>
+                
+                <div class="search-container">
+                    <input type="text" class="search-bar" placeholder="Search ShopMart">
+                    <button class="search-btn">🔍</button>
+                </div>
+                
+                <div class="top-bar-right">
+                    <a href="#" class="nav-link">
+                        <span class="nav-icon">❤️</span>
+                        Reorder My Items
+                    </a>
+                    <a href="#" class="nav-link">
+                        <span class="nav-icon">👤</span>
+                        Sign In Account
+                    </a>
+                    <button class="cart-btn" onclick="toggleCart()">
+                        <span class="cart-icon">🛒</span>
+                        <span class="cart-total" id="cartTotal">$0.00</span>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation Bar -->
+        <div class="nav-bar">
+            <div class="container">
+                <button class="nav-dropdown">
+                    Departments
+                    <span class="dropdown-arrow">▼</span>
+                </button>
+                <button class="nav-dropdown">
+                    Services
+                    <span class="dropdown-arrow">▼</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Grid Section -->
+        <section class="hero-grid">
+            <div class="container">
+                <div class="grid-container">
+                    <!-- School Supplies Card -->
+                    <div class="hero-card yellow-card">
+                        <div class="card-content">
+                            <h3>1-click supply lists make school shopping easy</h3>
+                            <div class="card-image">
+                                <img src="assets/school-shopping.jpeg" alt="School Supplies" style="width:100%;height:auto;object-fit:cover;" />
+                            </div>
+                            <a href="#" class="shop-link">Find your list</a>
+                        </div>
+                    </div>
+                    
+                    <!-- College Shop Card (Prominent) -->
+                    <div class="hero-card prominent-card">
+                        <div class="card-content">
+                            <h2>Dorm, tech & fashion The College Shop</h2>
+                            <div class="card-image">
+                                <img src="assets/dorm-tech.webp" alt="Dorm Tech & Fashion" style="width:100%;height:auto;object-fit:cover;" />
+                            </div>
+                            <button class="shop-now-btn">Shop now</button>
+                            <div class="price-badge">
+                                <span>From $9.94</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tech Card -->
+                    <div class="hero-card yellow-card">
+                        <div class="card-content">
+                            <h3>Get top tech in as fast as an hour*</h3>
+                            <div class="card-image">
+                                <img src="assets/tech-gadgets.jpeg" alt="Top Tech" style="width:100%;height:auto;object-fit:cover;" />
+                            </div>
+                            <a href="#" class="shop-link">Shop now</a>
+                        </div>
+                    </div>
+                    
+                    <!-- School Supplies 2 -->
+                    <div class="hero-card yellow-card">
+                        <div class="card-content">
+                            <h3>School supplies from 25¢, in as fast as an hour*</h3>
+                            <div class="card-image">
+                                <img src="assets/school-supplies.jpeg" alt="School Supplies" style="width:100%;height:auto;object-fit:cover;" />
+                            </div>
+                            <a href="#" class="shop-link">Shop now</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Soccer Card -->
+                    <div class="hero-card blue-card">
+                        <div class="card-content">
+                            <h3>ShopMart Soccer is here!</h3>
+                            <div class="card-image">
+                                <img src="assets/soccer.jpeg" alt="Soccer" style="width:100%;height:auto;object-fit:cover;" />
+                            </div>
+                            <a href="#" class="shop-link">Shop now</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Kids Food Card -->
+                    <div class="hero-card yellow-card">
+                        <div class="card-content">
+                            <h3>Kids' food faves in as fast as an hour*</h3>
+                            <div class="card-image">
+                                <img src="assets/kids-fav-food.jpg" alt="Kids Food" style="width:100%;height:auto;object-fit:cover;" />
+                            </div>
+                            <a href="#" class="shop-link">Shop now</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Massage Chair Card -->
+                    <div class="hero-card yellow-card">
+                        <div class="card-content">
+                            <h3>Up to 55% off</h3>
+                            <div class="card-image">
+                                <img src="assets/upto-55%.webp" alt="Up to 55% Off" style="width:100%;height:auto;object-fit:cover;" />
+                            </div>
+                            <a href="#" class="shop-link">Shop now</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Dorm Decor Card -->
+                    <div class="hero-card white-card">
+                        <div class="card-content">
+                            <h3>Dorm decor for less</h3>
+                            <div class="card-image">
+                                <img src="assets/decor.avif" alt="Dorm Decor" style="width:100%;height:auto;object-fit:cover;" />
+                            </div>
+                            <a href="#" class="shop-link">Shop now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="products-section">
+            <div class="container">
+                <div class="section-header">
+                    <button class="rollback-btn">
+                        <span class="rollback-icon">▼</span>
+                        Rollback
+                    </button>
+                </div>
+                
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be dynamically generated -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3>Shopping Cart</h3>
+                <button class="close-cart" onclick="toggleCart()">✕</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be dynamically generated -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p>Email: support@shopmart.com</p>
+                    <p>Phone: +1 234 567 8901</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Shop</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <p>
+                        <a href="#">Instagram</a> |
+                        <a href="#">Twitter</a> |
+                        <a href="#">Facebook</a>
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ShopMart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html> 
